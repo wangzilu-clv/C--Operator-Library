@@ -49,4 +49,28 @@ struct TensorView {
     }
 };
 
+// Contiguous storage, with the last dimension varying fastest.
+struct Shape4D {
+    std::size_t n = 0;
+    std::size_t c = 0;
+    std::size_t h = 0;
+    std::size_t w = 0;
+};
+
+struct ConstTensorView4D {
+    const void* data = nullptr;
+    Shape4D shape{};
+    DType dtype = DType::Unknown;
+};
+
+struct TensorView4D {
+    void* data = nullptr;
+    Shape4D shape{};
+    DType dtype = DType::Unknown;
+
+    constexpr operator ConstTensorView4D() const noexcept {
+        return {data, shape, dtype};
+    }
+};
+
 }  // namespace operator_lib
